@@ -16,7 +16,7 @@ Thumbs.db
 *.bak
 tmp/
 
-# Your name and email for the launch version, and any other settings for one computer only
+# Your name, email and address for the launch version, and any other settings for one computer only
 launch.local.json*
 *.local.json
 

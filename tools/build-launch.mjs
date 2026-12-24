@@ -1,5 +1,5 @@
 // Makes the public launch version in dist/launch. Usage, from the repository root: node tools/build-launch.mjs
-// Your name, email and date come from launch.local.json, which stays on this computer: Git ignores it.
+// Your name, email, address and date come from launch.local.json, which stays on this computer: Git ignores it.
 // The request form is replaced by launch/contact.html, the privacy notice by launch/privacy.html.
 // This tool only reads the project. It writes inside dist/, and if anything looks wrong it stops
 // and leaves the last good version as it was.
@@ -30,27 +30,29 @@ const list = (folder) => readdirSync(folder, { withFileTypes: true })
 
 // 1. Your details.
 if (!existsSync(detailsFile)) {
-  writeFileSync(detailsFile, `${JSON.stringify({ name: '[NAME]', email: '[EMAIL]', lastUpdated: '[DATE]' }, null, 2)}\n`);
+  writeFileSync(detailsFile, `${JSON.stringify({ name: '[NAME]', email: '[EMAIL]', address: '[ADDRESS]', lastUpdated: '[DATE]' }, null, 2)}\n`);
   stop('your details are missing. I made launch.local.json for them. Fill it in and run this again.');
 }
 let details = null;
 try { details = JSON.parse(read(detailsFile)); } catch { /* explained below */ }
 if (!details || typeof details !== 'object') stop('launch.local.json cannot be read. Check the quotes and commas, and save it as UTF-8.');
 
-const [name, email, lastUpdated] = ['name', 'email', 'lastUpdated'].map((key) => (typeof details[key] === 'string' ? details[key].trim() : ''));
+const [name, email, address, lastUpdated] = ['name', 'email', 'address', 'lastUpdated'].map((key) => (typeof details[key] === 'string' ? details[key].trim() : ''));
 const day = new Date(`${lastUpdated}T00:00:00Z`);
 const reserved = /[@.](?:example(?:\.(?:com|net|org))?|test|invalid)$/i; // Addresses that nobody can receive email at.
+const unsafe = /[[\]\p{Cc}\ufffd]/u; // A placeholder, a second line or a damaged letter.
 const wrong = [];
-if (!name || name.length > 150 || /[[\]\p{Cc}\ufffd]/u.test(name)) wrong.push('name: write your full name, on one line. If its letters look damaged, save the file as UTF-8.');
+if (!name || name.length > 150 || unsafe.test(name)) wrong.push('name: write your full name, on one line. If its letters look damaged, save the file as UTF-8.');
 if (requestRules.email(email) || reserved.test(email)) wrong.push('email: write one real email address.');
+if (typeof (details.address ?? '') !== 'string' || address.length > 200 || unsafe.test(address)) wrong.push('address: write it on one line, or leave it empty ("") to show none. If its letters look damaged, save the file as UTF-8.');
 if (!/^\d{4}-\d{2}-\d{2}$/.test(lastUpdated) || Number.isNaN(day.getTime()) || !day.toISOString().startsWith(lastUpdated)) wrong.push('lastUpdated: write a date like 2026-12-24.');
 if (wrong.length) stop('fill in launch.local.json.', wrong);
 
 const at = email.lastIndexOf('@');
 const date = (locale) => new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(day);
-const values = { NAME: name, EMAIL: email, MAILTO: `mailto:${encodeURIComponent(email.slice(0, at))}${email.slice(at)}` };
+const values = { NAME: name, EMAIL: email, ADDRESS: address, MAILTO: `mailto:${encodeURIComponent(email.slice(0, at))}${email.slice(at)}` };
 const fill = (text, locale, safe = (value) => value) => text
-  .replace(/\[(NAME|EMAIL|MAILTO|DATE)\]/g, (_, key) => safe(key === 'DATE' ? date(locale) : values[key]));
+  .replace(/\[(NAME|EMAIL|ADDRESS|MAILTO|DATE)\]/g, (_, key) => safe(key === 'DATE' ? date(locale) : values[key]));
 
 // 2. The texts: the site's own, with the launch texts on top.
 const { EN, LV } = readTexts(site);
@@ -85,6 +87,7 @@ const makePage = (page) => {
   if (page === 'privacy.html') {
     const notice = findDiv(page, html, '<div class="wrap prose">');
     html = `${html.slice(0, notice.inside)}\n        ${part('privacy.html', '        ')}\n      ${html.slice(notice.insideEnd)}`;
+    if (!address) html = html.replace(/\n *<p data-i18n="privacy\.who\.address"><\/p>/, '');
   }
   html = html
     .replace(/\n *<script src="scripts\/(?:rules|form)\.js"[^>]*><\/script>/g, '')
@@ -163,5 +166,5 @@ try {
   stop(`dist/launch could not be replaced (${error.code}). Close windows and programs that use it, then try again.`);
 }
 console.log(`The launch version is ready: ${done}
-Shown on the site: ${name}, ${email}, ${date('en-GB')}
+Shown on the site: ${name}, ${email}, ${address || 'no address'}, ${date('en-GB')}
 Look at it before you publish: node tools/preview.mjs launch`);

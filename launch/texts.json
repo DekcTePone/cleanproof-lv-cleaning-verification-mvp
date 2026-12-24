@@ -24,6 +24,7 @@
     "[NAME] is responsible for this website and the emails sent to it. Contact: [EMAIL].",
     "Par šo vietni un tai adresētajiem e-pastiem atbild [NAME]. Saziņai: [EMAIL]."
   ],
+  "privacy.who.address": ["Address: [ADDRESS]", "Adrese: [ADDRESS]"],
   "privacy.visit.title": ["When you visit", "Kad apmeklējat vietni"],
   "privacy.visit.text": [
     "This site is hosted by Cloudflare. To deliver and protect it, Cloudflare processes technical data such as your IP address, and may do so outside the EU. For this, its data terms use the EU-U.S. Data Privacy Framework and standard contractual clauses.",
