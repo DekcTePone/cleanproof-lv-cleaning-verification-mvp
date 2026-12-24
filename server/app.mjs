@@ -6,10 +6,13 @@ import '../site/scripts/rules.js';
 const rules = globalThis.requestRules;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const hidden = /[\p{Cc}\p{Cs}]/u; // Control characters and broken letters.
+// Domains reserved for examples and tests. No real person has an email address there.
+const reserved = /(?:^|\.)(?:example\.(?:com|net|org)|example|test|invalid)$/i;
+const testStorages = ['TEST STORAGE', 'TEST DATABASE'];
 
 const answers = {
-  saved: [201, 'Saved in TEST STORAGE only. This is not a real request.'],
-  'already-saved': [200, 'This request is already in TEST STORAGE. It was not saved again. This is not a real request.'],
+  saved: [201, 'Saved in {storage} only. This is not a real request.'],
+  'already-saved': [200, 'This request is already in {storage}. It was not saved again. This is not a real request.'],
   unreadable: [400, 'Not saved. The request could not be read.'],
   origin: [403, 'Not saved. Requests are accepted only from this site, opened on this computer.'],
   'not-found': [404, 'There is nothing at this address.'],
@@ -20,13 +23,14 @@ const answers = {
   invalid: [422, 'Not saved. Some answers need correcting.'],
   'unknown-fields': [422, 'Not saved. The request has fields that the form does not have.'],
   'not-test-data': [422, 'Not saved. Test mode takes only made-up addresses, such as anna@example.com.'],
+  limit: [429, 'Not saved. Too many requests were saved in the last hour. Try again later.'],
   failed: [500, 'Not saved. Something went wrong on the server.'],
   'not-confirmed': [503, 'Not confirmed as saved. You can send the same request again with the same ID.'],
 };
 
 export const answer = (code, more = {}) => {
   const [status, message] = answers[code];
-  return new Response(JSON.stringify({ saved: status < 300, code, message, ...more }), {
+  return new Response(JSON.stringify({ saved: status < 300, code, message: message.replace('{storage}', more.storage), ...more }), {
     status,
     headers: {
       'content-type': 'application/json; charset=utf-8',
@@ -57,7 +61,7 @@ const check = (sent) => {
 
 export const createApp = ({ config, storage }) => {
   if (config.mode !== 'test') throw new Error('This version of the form server has only a test mode.');
-  if (storage?.name !== 'TEST STORAGE') throw new Error('Test mode works only with TEST STORAGE.');
+  if (!testStorages.includes(storage?.name)) throw new Error(`Test mode works only with ${testStorages.join(' or ')}.`);
 
   const save = async (request) => {
     let timer;
@@ -97,9 +101,11 @@ export const createApp = ({ config, storage }) => {
     const { request: cleaned, problems } = check(sent);
     if (Object.keys(problems).length) return answer('invalid', { fields: problems });
 
+    if (!reserved.test(cleaned.email.split('@').pop())) return answer('not-test-data');
+
     const outcome = await save(cleaned);
     if (['saved', 'already-saved'].includes(outcome)) return answer(outcome, { id: cleaned.id, storage: storage.name });
-    if (['id-used', 'not-test-data'].includes(outcome)) return answer(outcome);
+    if (['id-used', 'limit'].includes(outcome)) return answer(outcome);
     console.error(`${storage.name} did not confirm a request, so it was not reported as saved.`);
     return answer('not-confirmed');
   };

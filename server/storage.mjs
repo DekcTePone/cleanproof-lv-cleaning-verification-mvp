@@ -1,8 +1,5 @@
 // TEST STORAGE. It keeps made-up requests in memory: nothing is written to disk,
-// and everything is gone when the preview stops. A real database gets a file of its own.
-
-// Domains reserved for examples and tests. No real person has an email address there.
-const reserved = /(?:^|\.)(?:example\.(?:com|net|org)|example|test|invalid)$/i;
+// and everything is gone when the preview stops. The database has a file of its own, database.mjs.
 
 export const createTestStorage = () => {
   const requests = new Map();
@@ -11,10 +8,9 @@ export const createTestStorage = () => {
   return {
     name: 'TEST STORAGE',
 
-    // Tells what happened: 'saved', 'already-saved', 'id-used' or 'not-test-data'.
+    // Tells what happened: 'saved', 'already-saved' or 'id-used'.
     async save(request) {
       if (failing) throw new Error('Simulated storage failure');
-      if (!reserved.test(request.email.split('@').pop())) return 'not-test-data';
       const answers = JSON.stringify(request);
       const earlier = requests.get(request.id);
       if (earlier !== undefined) return earlier === answers ? 'already-saved' : 'id-used';
