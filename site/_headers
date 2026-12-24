@@ -1,0 +1,9 @@
+# Settings for Cloudflare Pages, for every address on the site. Cloudflare reads this file and does not show it.
+# tools/build-launch.mjs replaces 'unsafe-inline' in script-src with the exact scripts the pages use.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=()
+  X-Robots-Tag: noindex

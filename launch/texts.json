@@ -1,0 +1,67 @@
+{
+  "contact.text": [
+    "Write to us by email with your company name and roughly how many buildings you clean. We will reply to arrange a time.",
+    "Rakstiet mums e-pastu un norādiet uzņēmuma nosaukumu un aptuveno uzkopjamo ēku skaitu. Mēs atbildēsim, lai vienotos par laiku."
+  ],
+  "contact.button": ["Write an email", "Rakstīt e-pastu"],
+  "contact.copy": ["Or copy the address:", "Vai nokopējiet adresi:"],
+  "contact.careful": [
+    "Please do not send personal details about your cleaners or clients.",
+    "Lūdzu, nesūtiet savu uzkopēju vai klientu personas datus."
+  ],
+  "a.book": [
+    "Write to [EMAIL]. We will reply to arrange a time. You can also use the live demo whenever you like.",
+    "Rakstiet uz [EMAIL]. Mēs atbildēsim, lai vienotos par laiku. Demo versiju varat izmēģināt jebkurā brīdī."
+  ],
+  "privacy.meta.title": ["Privacy notice, CleanProof", "Privātuma paziņojums, CleanProof"],
+  "privacy.meta.description": [
+    "Who is responsible for the CleanProof website, what happens to the emails you send, and how to see, correct or delete your details.",
+    "Kas atbild par CleanProof vietni, kas notiek ar Jūsu nosūtītajiem e-pastiem un kā apskatīt, labot vai dzēst savus datus."
+  ],
+  "privacy.updated": ["Last updated: [DATE]", "Pēdējās izmaiņas: [DATE]"],
+  "privacy.who.title": ["Who is responsible", "Kas ir atbildīgs"],
+  "privacy.who.text": [
+    "[NAME] is responsible for this website and the emails sent to it. Contact: [EMAIL].",
+    "Par šo vietni un tai adresētajiem e-pastiem atbild [NAME]. Saziņai: [EMAIL]."
+  ],
+  "privacy.visit.title": ["When you visit", "Kad apmeklējat vietni"],
+  "privacy.visit.text": [
+    "This site is hosted by Cloudflare. To deliver and protect it, Cloudflare processes technical data such as your IP address, and may do so outside the EU. For this, its data terms use the EU-U.S. Data Privacy Framework and standard contractual clauses.",
+    "Šo vietni mitina Cloudflare. Lai to parādītu un aizsargātu, Cloudflare apstrādā tehniskus datus, piemēram, Jūsu IP adresi, un var to darīt arī ārpus ES. Tā datu apstrādes noteikumi šim nolūkam paredz ES un ASV datu privātuma regulējumu un līguma standartklauzulas."
+  ],
+  "privacy.visit.basis": [
+    "Our legal basis is our legitimate interest in running a working, secure site (GDPR Article 6(1)(f)).",
+    "Juridiskais pamats ir mūsu leģitīmās intereses uzturēt darbojošos un drošu vietni (VDAR 6. panta 1. punkta f) apakšpunkts)."
+  ],
+  "privacy.visit.none": [
+    "We do not count visits or use analytics.",
+    "Mēs neskaitām apmeklējumus un neizmantojam analītikas rīkus."
+  ],
+  "privacy.browser.stays": [
+    "This data is not sent to us. It stays until you or your browser clears this site’s data.",
+    "Šie dati mums netiek nosūtīti. Tie paliek, līdz Jūs vai pārlūkprogramma izdzēš šīs vietnes datus."
+  ],
+  "privacy.write.title": ["When you write to us", "Kad mums rakstāt"],
+  "privacy.write.text": [
+    "We receive your email address, your name if you give it, and what you write. We use this to answer you, prepare a demo and arrange a time.",
+    "Mēs saņemam Jūsu e-pasta adresi, vārdu, ja to norādāt, un ziņas saturu. Šos datus izmantojam, lai Jums atbildētu, sagatavotu demonstrāciju un vienotos par laiku."
+  ],
+  "privacy.write.basis": [
+    "Our legal basis is our legitimate interest in answering you and, if you are considering a contract, the steps you ask for before it (GDPR Article 6(1)(f) and (b)).",
+    "Juridiskais pamats ir mūsu leģitīmās intereses Jums atbildēt un, ja apsverat līguma slēgšanu, darbības, ko lūdzat veikt pirms tās (VDAR 6. panta 1. punkta f) un b) apakšpunkts)."
+  ],
+  "privacy.where.title": ["Where emails are kept", "Kur glabājas e-pasti"],
+  "privacy.where.text": [
+    "Emails are kept in Gmail, a Google service. Google may process them outside the EU.",
+    "E-pasti glabājas Google pakalpojumā Gmail. Google tos var apstrādāt arī ārpus ES."
+  ],
+  "privacy.long.title": ["How long emails are kept", "Cik ilgi e-pasti tiek glabāti"],
+  "privacy.long.text": [
+    "We delete the emails six months after our last contact with you.",
+    "E-pastus dzēšam sešus mēnešus pēc pēdējās saziņas ar Jums."
+  ],
+  "privacy.rights.text": [
+    "Write to [EMAIL] and say what you need:",
+    "Rakstiet uz [EMAIL] un norādiet, kas Jums vajadzīgs:"
+  ]
+}

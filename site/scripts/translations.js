@@ -93,6 +93,7 @@ const EN = {
   "demo.client.text": "Read a month at a glance and save it as a PDF.",
   "pricing.title": "Planned pricing",
   "pricing.label": "Planned pricing — not currently available for purchase.",
+  "pricing.vat": "Planned monthly prices, without VAT.",
   "price.month": "/month",
   "plan.5": "Up to 5 locations",
   "plan.25": "Up to 25 locations",
@@ -227,6 +228,10 @@ const EN = {
   "privacy.rights.dvi": "If you are not satisfied, you can complain to the Latvian Data State Inspectorate (Datu valsts inspekcija, dvi.gov.lv).",
   "privacy.rights.now": "No requests are stored yet, so today we have nothing to show, correct or delete.",
   "privacy.back": "Back to the form",
+  "missing.meta.title": "Page not found, CleanProof",
+  "missing.title": "Page not found.",
+  "missing.check": "Check the address or",
+  "missing.home": "go to the home page",
 };
 
 const LV = {
@@ -322,6 +327,7 @@ const LV = {
   "demo.client.text": "Pārskatiet visu mēnesi un saglabājiet to PDF formātā.",
   "pricing.title": "Plānotās cenas",
   "pricing.label": "Plānotās cenas — pašlaik nav iespējams iegādāties.",
+  "pricing.vat": "Plānotās mēneša cenas bez PVN.",
   "price.month": "mēnesī",
   "plan.5": "Līdz 5 objektiem",
   "plan.25": "Līdz 25 objektiem",
@@ -456,4 +462,8 @@ const LV = {
   "privacy.rights.dvi": "Ja atbilde Jūs neapmierina, varat iesniegt sūdzību Datu valsts inspekcijā (dvi.gov.lv).",
   "privacy.rights.now": "Pieprasījumi vēl netiek glabāti, tāpēc šodien mums nav, ko parādīt, labot vai dzēst.",
   "privacy.back": "Atpakaļ uz veidlapu",
+  "missing.meta.title": "Lapa nav atrasta, CleanProof",
+  "missing.title": "Lapa nav atrasta.",
+  "missing.check": "Pārbaudiet adresi vai",
+  "missing.home": "dodieties uz sākumlapu",
 };

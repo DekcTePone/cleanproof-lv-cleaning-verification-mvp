@@ -162,6 +162,7 @@ thead small { display: block; font-size: 0.9em; font-weight: 400; color: var(--g
 #request-sending, #request-failed { margin-top: 18px; }
 .pair { display: grid; align-items: end; gap: 20px; }
 .request .btn { justify-self: start; cursor: pointer; }
+.address { color: var(--white); overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
 .done { display: grid; gap: 14px; }
 .done h4 { margin: 0; color: var(--white); font-size: 22px; line-height: 1.25; }
 

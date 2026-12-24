@@ -12,3 +12,13 @@ demo/index.html
 *.log
 .DS_Store
 Thumbs.db
+*.tmp
+*.bak
+tmp/
+
+# Your name and email for the launch version, and any other settings for one computer only
+launch.local.json*
+*.local.json
+
+# Archives. The launch version itself is in dist/, ignored above.
+*.zip

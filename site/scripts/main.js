@@ -48,7 +48,7 @@
       if (asked) history.replaceState(null, '', location.pathname + location.hash);
     });
   }
-  for (const link of find('a[href^="demo/"]')) {
+  for (const link of find('a[href^="demo/"], a[href^="/demo/"]')) {
     link.addEventListener('click', () => { if (!load(demoKey)) tellDemo(root.lang); });
   }
 
