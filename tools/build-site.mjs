@@ -31,7 +31,7 @@ console.log('Built site/demo/index.html');
 
 // 3. Check links, files and translations, so a mistake stops the build instead of reaching a visitor.
 const { EN, LV } = new Function(`${read(site, 'scripts', 'translations.js')}; return { EN, LV };`)();
-const pages = ['index.html', 'pricing.html', 'faq.html'];
+const pages = ['index.html', 'pricing.html', 'faq.html', 'privacy.html'];
 const text = (html) => html.replace(/&amp;/g, '&').replace(/&nbsp;/g, '\u00a0').replace(/\s+/g, ' ').trim();
 const problems = [];
 const used = new Set();

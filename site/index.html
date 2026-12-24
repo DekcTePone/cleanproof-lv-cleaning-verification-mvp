@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="home.title">CleanProof: cleaning checklists, photo evidence and reports</title>
   <meta name="description" content="Digital cleaning checklists, photo evidence and monthly PDF reports for cleaning teams. Try the live demo without registration." data-i18n-attr="content:home.description">
-  <!-- Placeholder address: replace https://your-domain.example on all three pages before going live. -->
+  <!-- Placeholder address: replace https://your-domain.example on every page before going live. -->
   <link rel="canonical" href="https://your-domain.example/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CleanProof">
@@ -27,6 +27,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <script src="scripts/translations.js" defer></script>
   <script src="scripts/main.js" defer></script>
+  <script src="scripts/form.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to the content</a>
@@ -292,19 +293,76 @@
           <p class="lead" data-i18n="final.text">Open a stairwell, tick the tasks and look at the report. No registration needed.</p>
           <a class="btn" href="demo/index.html" data-i18n="cta.demo">Try the Live Demo</a>
         </div>
-        <div class="soon" id="book-demo">
-          <div class="title">
-            <h3 data-i18n="cta.book">Book a Free Demo</h3>
-            <span class="tag planned" data-i18n="form.tag">Coming soon</span>
+        <div class="request" id="book-demo">
+          <h3 id="request-title" data-i18n="cta.book">Book a Free Demo</h3>
+          <p class="notice" id="request-local" hidden data-i18n="form.notice">Local preview only. Your request is not transmitted or saved.</p>
+          <p id="request-closed" data-i18n="form.closed">Real requests are not being accepted yet. The form is available only for local testing.</p>
+          <!-- The fields have no names and the form has no address, so a browser cannot send them.
+               scripts/form.js opens the form only on this computer. -->
+          <form id="request" aria-labelledby="request-title" novalidate>
+            <fieldset role="presentation" disabled>
+              <p data-i18n="form.required">Company name and email are required.</p>
+              <div class="field">
+                <label for="request-company"><span data-i18n="form.company">Company name</span></label>
+                <input id="request-company" type="text" autocomplete="organization" required>
+                <p class="error" id="request-company-missing" hidden data-i18n="error.company.missing">Enter your company name.</p>
+                <p class="error" id="request-company-long" hidden data-i18n="error.company.long">Shorten the company name to 150 characters.</p>
+              </div>
+              <div class="field">
+                <label for="request-email"><span data-i18n="form.email">Email</span></label>
+                <input id="request-email" type="email" autocomplete="email" required>
+                <p class="error" id="request-email-missing" hidden data-i18n="error.email.missing">Enter your email address.</p>
+                <p class="error" id="request-email-invalid" hidden data-i18n="error.email.invalid">Enter one full email address, such as name@example.com.</p>
+              </div>
+              <div class="field">
+                <label for="request-interest"><span data-i18n="form.interest">What interests you?</span> <span class="optional" data-i18n="form.optional">(optional)</span></label>
+                <select id="request-interest">
+                  <option value="" data-i18n="form.none">Not selected</option>
+                  <option value="demo" data-i18n="interest.demo">See a demo</option>
+                  <option value="test" data-i18n="interest.test">Test it with our company</option>
+                  <option value="buy" data-i18n="interest.buy">Buy it when ready</option>
+                </select>
+                <p class="error" id="request-interest-choice" hidden data-i18n="error.choice">Choose one of the listed answers.</p>
+              </div>
+              <div class="pair">
+              <div class="field">
+                <label for="request-locations"><span data-i18n="form.locations">Number of locations</span> <span class="optional" data-i18n="form.optional">(optional)</span></label>
+                <select id="request-locations">
+                  <option value="" data-i18n="form.none">Not selected</option>
+                  <option value="5" data-i18n="locations.5">Up to 5</option>
+                  <option value="25">6–25</option>
+                  <option value="75">26–75</option>
+                  <option value="more" data-i18n="locations.more">More than 75</option>
+                </select>
+                <p class="error" id="request-locations-choice" hidden data-i18n="error.choice">Choose one of the listed answers.</p>
+              </div>
+              <div class="field">
+                <label for="request-country"><span data-i18n="form.country">Country</span> <span class="optional" data-i18n="form.optional">(optional)</span></label>
+                <select id="request-country">
+                  <option value="" data-i18n="form.none">Not selected</option>
+                  <option value="lv" data-i18n="country.lv">Latvia</option>
+                  <option value="lt" data-i18n="country.lt">Lithuania</option>
+                  <option value="ee" data-i18n="country.ee">Estonia</option>
+                  <option value="other" data-i18n="country.other">Other</option>
+                </select>
+                <p class="error" id="request-country-choice" hidden data-i18n="error.choice">Choose one of the listed answers.</p>
+              </div>
+              </div>
+              <div class="field">
+                <label for="request-message"><span data-i18n="form.message">Message</span> <span class="optional" data-i18n="form.optional">(optional)</span></label>
+                <textarea id="request-message" rows="4" aria-describedby="request-hint"></textarea>
+                <p class="hint"><span id="request-hint" data-i18n="form.limit">Up to 1,000 characters.</span> <span aria-hidden="true"><span id="request-count">0</span>/1000</span></p>
+                <p class="error" id="request-message-long" hidden data-i18n="error.message.long">Shorten the message to 1,000 characters.</p>
+              </div>
+              <button class="btn" type="submit" data-i18n="form.button">Test the form</button>
+            </fieldset>
+          </form>
+          <div id="request-done" role="group" aria-labelledby="done-title" aria-describedby="done-text" tabindex="-1" hidden>
+            <h4 id="done-title" data-i18n="done.title">The form works. No request was sent.</h4>
+            <p id="done-text" data-i18n="done.text">Your answers passed the checks. This local preview did not send or save them, so nobody will reply. The fields have been cleared.</p>
+            <button class="btn quiet" id="request-again" type="button" data-i18n="done.again">Fill it in again</button>
           </div>
-          <p data-i18n="form.text">This form does not work yet. You cannot type in it, and nothing is collected.</p>
-          <!-- Placeholder only: no form element, names or address, so nothing can be sent. -->
-          <fieldset disabled aria-label="Coming soon" data-i18n-attr="aria-label:form.tag">
-            <label><span data-i18n="form.company">Company</span><input type="text" autocomplete="off"></label>
-            <label><span data-i18n="form.email">Email</span><input type="text" autocomplete="off"></label>
-            <label><span data-i18n="form.message">What would you like to see?</span><textarea rows="3" autocomplete="off"></textarea></label>
-            <button type="button" data-i18n="form.button">Not available yet</button>
-          </fieldset>
+          <p><a href="privacy.html" target="_blank" rel="noopener" data-i18n="form.privacy">Read the privacy notice (opens in a new tab)</a></p>
         </div>
       </div>
     </section>
@@ -319,6 +377,7 @@
         <li><a href="pricing.html" data-i18n="nav.pricing">Pricing</a></li>
         <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
         <li><a href="demo/index.html" data-i18n="cta.demo">Try the Live Demo</a></li>
+        <li><a href="privacy.html" data-i18n="nav.privacy">Privacy notice</a></li>
       </ul>
       <p data-i18n="foot.status">CleanProof is still being built. The company, addresses and people in the demo are fictional.</p>
       <p>© 2026 CleanProof</p>
