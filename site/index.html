@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="home.title">CleanProof: cleaning checklists, photo evidence and reports</title>
+  <meta name="description" content="Digital cleaning checklists, photo evidence and monthly PDF reports for cleaning teams. Try the live demo without registration." data-i18n-attr="content:home.description">
+  <!-- Placeholder address: replace https://your-domain.example on all three pages before going live. -->
+  <link rel="canonical" href="https://your-domain.example/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CleanProof">
+  <meta property="og:title" content="CleanProof: cleaning checklists, photo evidence and reports">
+  <meta property="og:description" content="Digital cleaning checklists, photo evidence and monthly PDF reports for cleaning teams. Try the live demo without registration.">
+  <meta property="og:url" content="https://your-domain.example/">
+  <meta property="og:image" content="https://your-domain.example/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Every Cleaning Job. Proven. A CleanProof cleaning report beside a cleaner's phone.">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="lv_LV">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b1426">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/sofia-sans-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="scripts/translations.js" defer></script>
+  <script src="scripts/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to the content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="plate" href="index.html">CleanProof</a>
+      <nav id="nav" aria-label="Main menu" data-i18n-attr="aria-label:nav.label">
+        <a href="index.html#how" data-i18n="nav.how">How it works</a>
+        <a href="index.html#features" data-i18n="nav.features">Features</a>
+        <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+        <a href="faq.html" data-i18n="nav.faq">FAQ</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
+        <button type="button" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="lv" lang="lv" title="Latviešu" aria-pressed="false">LV</button>
+      </div>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav" data-i18n="nav.menu">Menu</button>
+      <a class="btn" href="demo/index.html" data-i18n="cta.demo">Try the Live Demo</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1><span data-i18n="hero.title.1">Every Cleaning Job.</span> <span data-i18n="hero.title.2">Proven.</span></h1>
+        <div class="say">
+          <p class="lead" data-i18n="hero.text">Digital cleaning checklists, photo evidence and professional completion reports. One simple platform for cleaning teams.</p>
+          <div class="actions">
+          <a class="btn" href="demo/index.html" data-i18n="cta.demo">Try the Live Demo</a>
+          <a class="btn quiet" href="index.html#book-demo" data-i18n="cta.book">Book a Free Demo</a>
+        </div>
+          <p class="status" data-i18n="hero.status">CleanProof is still being built. The demo is open to everyone, needs no registration and uses fictional data.</p>
+        </div>
+        <div class="proof">
+          <img src="assets/images/report-en.webp" data-lv-src="assets/images/report-lv.webp" width="1200" height="1230" class="sheet" fetchpriority="high" alt="Monthly cleaning report from the demo: a calendar shows 12 of 13 planned cleanings completed, with a table of dates, times and tasks below." data-i18n-attr="alt:alt.report">
+          <img src="assets/images/cleaner-done-en.webp" data-lv-src="assets/images/cleaner-done-lv.webp" width="560" height="1027" class="phone" alt="Cleaner's phone in the demo after finishing a stairwell: the cleaning is recorded from 09:06 to 09:48, with 6 of 6 tasks and 2 photos." data-i18n-attr="alt:alt.done">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="problem-title" data-i18n="problem.title">The cleaning gets done. The proof gets lost.</h2>
+          <p class="lead" data-i18n="problem.text">A client asks whether the stairs were cleaned last Tuesday. Someone has to go looking for the answer.</p>
+        </div>
+        <ul class="lost">
+          <li>
+            <h3 data-i18n="problem.1.title">Photos buried in chats</h3>
+            <p data-i18n="problem.1.text">Pictures arrive between other messages, with no address or task attached.</p>
+          </li>
+          <li>
+            <h3 data-i18n="problem.2.title">Paper left on site</h3>
+            <p data-i18n="problem.2.text">A checklist on the wall only helps once someone drives there and collects it.</p>
+          </li>
+          <li>
+            <h3 data-i18n="problem.3.title">Reports typed by hand</h3>
+            <p data-i18n="problem.3.text">At the end of the month, someone pieces together dates, photos and notes before the client sees anything.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section raised" aria-labelledby="solution-title">
+      <div class="wrap record">
+        <div>
+          <div class="head">
+            <h2 id="solution-title" data-i18n="solution.title">One record for every visit</h2>
+            <p class="lead" data-i18n="solution.text">Everything about a cleaning is in one place, so the answer is ready before the client asks.</p>
+          </div>
+          <dl>
+          <div><dt data-i18n="record.where">Where</dt><dd data-i18n="record.where.text">The building, and the staircase or floor</dd></div>
+          <div><dt data-i18n="record.who">Who</dt><dd data-i18n="record.who.text">The cleaner's name</dd></div>
+          <div><dt data-i18n="record.when">When</dt><dd data-i18n="record.when.text">The start and finish time</dd></div>
+          <div><dt data-i18n="record.tasks">Tasks</dt><dd data-i18n="record.tasks.text">Every task, ticked or not</dd></div>
+          <div><dt data-i18n="record.photos">Photos</dt><dd data-i18n="record.photos.text">Pictures taken with the phone</dd></div>
+          <div><dt data-i18n="record.problems">Problems</dt><dd data-i18n="record.problems.text">A broken light, damage or no access</dd></div>
+          </dl>
+        </div>
+        <img src="assets/images/visit-en.webp" data-lv-src="assets/images/visit-lv.webp" width="1000" height="1165" loading="lazy" alt="One visit in the demo: Brīvības iela 100, staircase 2, cleaned by Inga Kalniņa from 09:06 to 09:48, with six finished tasks and two sample photos." data-i18n-attr="alt:alt.visit">
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="how-title" data-i18n="how.title">One stairwell, four steps</h2>
+          <p class="lead" data-i18n="how.text">This is how a visit goes in the demo.</p>
+        </div>
+      </div>
+      <ol class="stairs">
+        <li>
+          <b aria-hidden="true">1</b>
+          <h3 data-i18n="how.1.title">Scan</h3>
+          <p data-i18n="how.1.text">The cleaner scans the QR code by the entrance with a phone. The checklist for that address opens.</p>
+        </li>
+        <li>
+          <b aria-hidden="true">2</b>
+          <h3 data-i18n="how.2.title">Clean and tick</h3>
+          <p data-i18n="how.2.text">They tick each finished task, add photos and report problems such as a broken light.</p>
+        </li>
+        <li>
+          <b aria-hidden="true">3</b>
+          <h3 data-i18n="how.3.title">Finish</h3>
+          <p data-i18n="how.3.text">The start and finish times are saved with the visit. Tasks left unticked stay visible.</p>
+        </li>
+        <li>
+          <b aria-hidden="true">4</b>
+          <h3 data-i18n="how.4.title">Report</h3>
+          <p data-i18n="how.4.text">The manager checks the day and saves a monthly PDF report for the client.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="features-title" data-i18n="features.title">What you can try today</h2>
+          <p class="lead" data-i18n="features.text">All six work in the live demo. Its buildings and task lists are fixed samples.</p>
+        </div>
+        <ul class="ledger">
+          <li>
+            <h3 data-i18n="feature.qr.title">QR-based workflows</h3>
+            <p data-i18n="feature.qr.text">Every building has its own code. Opening it on a phone starts the right checklist.</p>
+            <span class="tag" data-i18n="tag.demo">In the demo</span>
+          </li>
+          <li>
+            <h3 data-i18n="feature.lists.title">Digital cleaning checklists</h3>
+            <p data-i18n="feature.lists.text">Separate lists for stairwells and offices, in Latvian, Russian and English.</p>
+            <span class="tag" data-i18n="tag.demo">In the demo</span>
+          </li>
+          <li>
+            <h3 data-i18n="feature.photos.title">Photo evidence</h3>
+            <p data-i18n="feature.photos.text">Take photos with the phone and see them next to the visit they belong to.</p>
+            <span class="tag" data-i18n="tag.demo">In the demo</span>
+          </li>
+          <li>
+            <h3 data-i18n="feature.times.title">Completion timestamps</h3>
+            <p data-i18n="feature.times.text">Start and finish times are saved automatically.</p>
+            <span class="tag" data-i18n="tag.demo">In the demo</span>
+          </li>
+          <li>
+            <h3 data-i18n="feature.history.title">Cleaning history</h3>
+            <p data-i18n="feature.history.text">Each building lists its recent visits, including missed and unfinished ones.</p>
+            <span class="tag" data-i18n="tag.demo">In the demo</span>
+          </li>
+          <li>
+            <h3 data-i18n="feature.pdf.title">PDF reports</h3>
+            <p data-i18n="feature.pdf.text">A monthly report for one building, with dates, times, tasks, notes and photos.</p>
+            <span class="tag" data-i18n="tag.demo">In the demo</span>
+          </li>
+        </ul>
+        <div class="later">
+          <h3 data-i18n="later.title">Planned, not available yet</h3>
+          <ul>
+            <li><b data-i18n="later.own.title">Your own buildings and checklists</b><span data-i18n="later.own.text">You cannot add or edit them in the demo.</span></li>
+            <li><b data-i18n="later.devices.title">Cleaner and manager on separate devices</b><span data-i18n="later.devices.text">In the demo, everything stays in one browser.</span></li>
+            <li><b data-i18n="later.scan.title">Built-in scanner and location check</b><span data-i18n="later.scan.text">The demo only simulates both.</span></li>
+            <li><b data-i18n="later.accounts.title">Company accounts and login</b><span data-i18n="later.accounts.text">The demo has no accounts.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section raised" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="demo-title" data-i18n="demo.title">Look at it from three sides</h2>
+          <p class="lead" data-i18n="demo.text">The demo is a working sample of a fictional cleaning company. What you enter stays in your browser.</p>
+        </div>
+        <div class="sides">
+          <figure class="narrow">
+            <img src="assets/images/cleaner-tasks-en.webp" data-lv-src="assets/images/cleaner-tasks-lv.webp" width="520" height="875" loading="lazy" alt="Cleaner's screen in the demo: four of six stairwell tasks ticked and two sample photos added." data-i18n-attr="alt:alt.tasks">
+            <figcaption><a href="demo/index.html#clean" data-i18n="demo.cleaner">Open as the cleaner</a><p data-i18n="demo.cleaner.text">Scan a building, tick the tasks and finish.</p></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/images/manager-day-en.webp" data-lv-src="assets/images/manager-day-lv.webp" width="1280" height="899" loading="lazy" alt="Manager's screen in the demo: six buildings today, of which two are done, two need checking, one was missed and one is still due." data-i18n-attr="alt:alt.day">
+            <figcaption><a href="demo/index.html#manager" data-i18n="demo.manager">Open as the manager</a><p data-i18n="demo.manager.text">See what is done, missed or needs checking today.</p></figcaption>
+          </figure>
+          <figure class="narrow">
+            <img src="assets/images/pdf-en.webp" data-lv-src="assets/images/pdf-lv.webp" width="700" height="990" loading="lazy" alt="The saved PDF report: one page with a calendar, a table of visits and four sample photos." data-i18n-attr="alt:alt.pdf">
+            <figcaption><a href="demo/index.html#report" data-i18n="demo.client">Open the client report</a><p data-i18n="demo.client.text">Read a month at a glance and save it as a PDF.</p></figcaption>
+          </figure>
+        </div>
+        <a class="btn" href="demo/index.html" data-i18n="cta.demo">Try the Live Demo</a>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="pricing-title" data-i18n="pricing.title">Planned pricing</h2>
+          <p class="notice" data-i18n="pricing.label">Planned pricing — not currently available for purchase.</p>
+        </div>
+        <ul class="plans">
+          <li>
+            <h3>Starter</h3>
+            <p class="price"><b>€19</b><span data-i18n="price.month">/month</span></p>
+            <ul>
+              <li data-i18n="plan.5">Up to 5 locations</li>
+              <li data-i18n="plan.lists">QR checklists</li>
+              <li data-i18n="plan.history">Cleaning history</li>
+              <li data-i18n="plan.basic">Basic reports</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Business</h3>
+            <p class="price"><b>€39</b><span data-i18n="price.month">/month</span></p>
+            <ul>
+              <li data-i18n="plan.25">Up to 25 locations</li>
+              <li data-i18n="plan.starter">Everything in Starter</li>
+              <li data-i18n="plan.photos">Photo evidence</li>
+              <li data-i18n="plan.pdf">PDF reports</li>
+              <li data-i18n="plan.employees">Several employees</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Pro</h3>
+            <p class="price"><b>€69</b><span data-i18n="price.month">/month</span></p>
+            <ul>
+              <li data-i18n="plan.75">Up to 75 locations</li>
+              <li data-i18n="plan.business">Everything in Business</li>
+              <li data-i18n="plan.brand">Your company branding</li>
+              <li data-i18n="plan.managers">Several managers</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="more"><a href="pricing.html" data-i18n="pricing.compare">Compare the planned plans</a></p>
+      </div>
+    </section>
+
+    <section class="section raised" aria-labelledby="faq-title">
+      <div class="wrap split">
+        <div class="head">
+          <h2 id="faq-title" data-i18n="faq.title">Questions and answers</h2>
+          <p><a href="faq.html" data-i18n="faq.all">Read all questions</a></p>
+        </div>
+        <div class="asks">
+          <details>
+            <summary data-i18n="q.use">Can I use CleanProof for real work now?</summary>
+            <p data-i18n="a.use">Not yet. The live demo shows how it works, with fictional buildings and people. Company accounts, your own buildings and shared data are planned.</p>
+          </details>
+          <details>
+            <summary data-i18n="q.app">Do cleaners need to install an app?</summary>
+            <p data-i18n="a.app">No. The cleaner's screen opens in the phone's browser.</p>
+          </details>
+          <details>
+            <summary data-i18n="q.data">What happens to what I enter in the demo?</summary>
+            <p data-i18n="a.data">It stays in your browser. Your entries and photos are not sent anywhere, so nobody else can see them.</p>
+          </details>
+          <details>
+            <summary data-i18n="q.buy">When can I buy it?</summary>
+            <p data-i18n="a.buy">There is no date yet. The prices on this site are planned, and nothing can be bought now.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="final-title">
+      <div class="wrap final">
+        <div class="say">
+          <h2 id="final-title" data-i18n="final.title">See a cleaning from start to finish</h2>
+          <p class="lead" data-i18n="final.text">Open a stairwell, tick the tasks and look at the report. No registration needed.</p>
+          <a class="btn" href="demo/index.html" data-i18n="cta.demo">Try the Live Demo</a>
+        </div>
+        <div class="soon" id="book-demo">
+          <div class="title">
+            <h3 data-i18n="cta.book">Book a Free Demo</h3>
+            <span class="tag planned" data-i18n="form.tag">Coming soon</span>
+          </div>
+          <p data-i18n="form.text">This form does not work yet. You cannot type in it, and nothing is collected.</p>
+          <!-- Placeholder only: no form element, names or address, so nothing can be sent. -->
+          <fieldset disabled aria-label="Coming soon" data-i18n-attr="aria-label:form.tag">
+            <label><span data-i18n="form.company">Company</span><input type="text" autocomplete="off"></label>
+            <label><span data-i18n="form.email">Email</span><input type="text" autocomplete="off"></label>
+            <label><span data-i18n="form.message">What would you like to see?</span><textarea rows="3" autocomplete="off"></textarea></label>
+            <button type="button" data-i18n="form.button">Not available yet</button>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="plate" href="index.html">CleanProof</a>
+      <ul>
+        <li><a href="index.html#how" data-i18n="nav.how">How it works</a></li>
+        <li><a href="index.html#features" data-i18n="nav.features">Features</a></li>
+        <li><a href="pricing.html" data-i18n="nav.pricing">Pricing</a></li>
+        <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
+        <li><a href="demo/index.html" data-i18n="cta.demo">Try the Live Demo</a></li>
+      </ul>
+      <p data-i18n="foot.status">CleanProof is still being built. The company, addresses and people in the demo are fictional.</p>
+      <p>© 2026 CleanProof</p>
+    </div>
+  </footer>
+</body>
+</html>
