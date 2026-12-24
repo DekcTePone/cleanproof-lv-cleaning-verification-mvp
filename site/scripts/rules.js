@@ -1,5 +1,4 @@
-// The rules for the demo request form. The form server uses this file.
-// form.js still has its own copy, until the form is connected to the server.
+// The rules for the demo request form. The page (form.js) and the form server both use this file.
 // Each rule returns what is wrong, or '' when the answer is fine.
 globalThis.requestRules = (() => {
   const part = '[^\\s@.,;:<>()"\\\\[\\]]+';

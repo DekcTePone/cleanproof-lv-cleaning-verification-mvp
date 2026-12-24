@@ -27,6 +27,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <script src="scripts/translations.js" defer></script>
   <script src="scripts/main.js" defer></script>
+  <script src="scripts/rules.js" defer></script>
   <script src="scripts/form.js" defer></script>
 </head>
 <body>
@@ -296,9 +297,10 @@
         <div class="request" id="book-demo">
           <h3 id="request-title" data-i18n="cta.book">Book a Free Demo</h3>
           <p class="notice" id="request-local" hidden data-i18n="form.notice">Local preview only. Your request is not transmitted or saved.</p>
+          <p class="notice" id="request-test" hidden data-i18n="form.test">Test mode. What you send is kept only in this computer’s memory, until the preview stops. Use only made-up details and an address ending in @example.com.</p>
           <p id="request-closed" data-i18n="form.closed">Real requests are not being accepted yet. The form is available only for local testing.</p>
-          <!-- The fields have no names and the form has no address, so a browser cannot send them.
-               scripts/form.js opens the form only on this computer. -->
+          <!-- The fields have no names and the form has no address, so a browser cannot send them by itself.
+               scripts/form.js opens the form only on this computer and sends it only to the local test server. -->
           <form id="request" aria-labelledby="request-title" novalidate>
             <fieldset role="presentation" disabled>
               <p data-i18n="form.required">Company name and email are required.</p>
@@ -313,6 +315,7 @@
                 <input id="request-email" type="email" autocomplete="email" required>
                 <p class="error" id="request-email-missing" hidden data-i18n="error.email.missing">Enter your email address.</p>
                 <p class="error" id="request-email-invalid" hidden data-i18n="error.email.invalid">Enter one full email address, such as name@example.com.</p>
+                <p class="error" id="request-email-test" hidden data-i18n="error.email.test">In test mode, use an address ending in @example.com.</p>
               </div>
               <div class="field">
                 <label for="request-interest"><span data-i18n="form.interest">What interests you?</span> <span class="optional" data-i18n="form.optional">(optional)</span></label>
@@ -356,11 +359,18 @@
               </div>
               <button class="btn" type="submit" data-i18n="form.button">Test the form</button>
             </fieldset>
+            <p id="request-sending" role="status" hidden data-i18n="form.sending">Sending…</p>
+            <p class="error" id="request-failed" tabindex="-1" hidden data-i18n="error.send">Not confirmed as saved. Your answers are still in the form. Check that the preview is running, then try again.</p>
           </form>
-          <div id="request-done" role="group" aria-labelledby="done-title" aria-describedby="done-text" tabindex="-1" hidden>
+          <div class="done" id="request-done" role="group" aria-labelledby="done-title" aria-describedby="done-text" tabindex="-1" hidden>
             <h4 id="done-title" data-i18n="done.title">The form works. No request was sent.</h4>
             <p id="done-text" data-i18n="done.text">Your answers passed the checks. This local preview did not send or save them, so nobody will reply. The fields have been cleared.</p>
-            <button class="btn quiet" id="request-again" type="button" data-i18n="done.again">Fill it in again</button>
+            <button class="btn quiet" type="button" data-i18n="done.again">Fill it in again</button>
+          </div>
+          <div class="done" id="request-saved" role="group" aria-labelledby="saved-title" aria-describedby="saved-text" tabindex="-1" hidden>
+            <h4 id="saved-title" data-i18n="saved.title">Saved in test storage. This is not a real request.</h4>
+            <p id="saved-text" data-i18n="saved.text">The test server on this computer confirmed it. Nobody will reply. The fields have been cleared, and the saved answers disappear when the preview stops.</p>
+            <button class="btn quiet" type="button" data-i18n="done.again">Fill it in again</button>
           </div>
           <p><a href="privacy.html" target="_blank" rel="noopener" data-i18n="form.privacy">Read the privacy notice (opens in a new tab)</a></p>
         </div>
