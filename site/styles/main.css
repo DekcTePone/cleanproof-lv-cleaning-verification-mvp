@@ -61,11 +61,12 @@ h3 { font-size: 21px; font-weight: 700; line-height: 1.25; color: var(--white); 
 .top nav a { display: block; padding: 12px 0; border-top: 1px solid var(--line); color: var(--white); font-weight: 600; text-decoration: none; }
 .top nav a:hover { color: var(--blue-soft); }
 .lang { display: flex; margin-left: auto; }
-.lang button { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--grey-dim); font-weight: 700; cursor: pointer; }
-.lang button[aria-pressed="true"] { color: var(--white); text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 3px; text-underline-offset: 7px; }
-.lang button:hover { color: var(--white); }
+.lang button, .lang a { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--grey-dim); font-weight: 700; cursor: pointer; }
+.lang a { display: grid; place-items: center; text-decoration: none; }
+.lang button[aria-pressed="true"], .lang a[aria-current] { color: var(--white); text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.lang button:hover, .lang a:hover { color: var(--white); }
 .menu { min-height: 44px; padding: 4px 14px; border: 2px solid #566684; border-radius: 8px; background: none; color: var(--white); font-weight: 700; cursor: pointer; }
-html:not(.js) .menu, html:not(.js) .lang { display: none; }
+html:not(.js) .menu, html:not(.js) .lang button, html:not(.js) [data-print] { display: none; }
 .top .btn { display: none; min-height: 44px; padding: 8px 18px; }
 
 /* Hero: the headline interlocks with the report it is about. */
@@ -180,6 +181,36 @@ thead small { display: block; font-size: 0.9em; font-weight: 400; color: var(--g
 .group { font-size: clamp(30px, 3.4vw, 40px); margin: 12px 0 20px; }
 .asks + .group { margin-top: 56px; }
 
+/* Guides, made by tools/build-launch.mjs from launch/guides */
+.guide h1 { max-width: 20ch; font-size: clamp(40px, 6vw, 72px); }
+.guide .lead, .guide .actions { margin-top: 24px; }
+.guide .up { margin: 0 0 18px; }
+.guide ol { display: grid; gap: 10px; margin-top: 14px; padding-left: 26px; list-style: decimal; }
+.guide b { color: var(--white); }
+.guide .table { max-width: 860px; margin-block: 18px 0; }
+.guide .table :is(th, td) { padding: 12px 18px 12px 0; text-align: left; vertical-align: top; }
+.guides { display: grid; gap: 28px; max-width: 860px; }
+.guides li { padding-top: 20px; border-top: 1px solid var(--line); }
+.guides a { font-size: 21px; font-weight: 700; }
+.guides p { margin-top: 6px; }
+.guide .close :is(h2, p) { margin: 0; }
+.source { display: none; }
+
+/* Printing a checklist: black on white, only the lists, with a box to tick. */
+@media print {
+  .printed { background: none; color: #000; font-size: 12pt; }
+  .printed :is(.skip, .top, .foot, .guide > :not(.sheet, .source)) { display: none; }
+  .printed .page, .printed .wrap { padding: 0; }
+  .printed .guide :is(.sheet, .table) { max-width: none; }
+  .printed .sheet { break-after: page; }
+  .printed .sheet:last-of-type { break-after: auto; }
+  .printed .sheet h2 { margin: 0 0 12px; color: #000; font-size: 26pt; }
+  .printed table { font-size: 13pt; }
+  .printed .table :is(th, td), .printed tr::after { padding: 3mm 2.5mm; border: 1px solid #000; color: #000; }
+  .printed tr::after { content: ""; display: table-cell; width: 18mm; }
+  .printed .source { display: block; position: fixed; bottom: 0; font-size: 10pt; }
+}
+
 /* Footer */
 .foot { border-top: 1px solid var(--line); padding-block: 44px; font-size: 16px; }
 .foot .wrap { display: grid; gap: 24px; justify-items: start; }
@@ -191,7 +222,7 @@ thead small { display: block; font-size: 0.9em; font-weight: 400; color: var(--g
 @media (max-width: 399px) {
   .top .wrap { column-gap: 6px; }
   .top .plate { padding: 9px 11px 8px; font-size: 20px; }
-  .lang button { min-width: 38px; }
+  .lang button, .lang a { min-width: 38px; }
   .menu { padding-inline: 10px; }
 }
 

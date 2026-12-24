@@ -1,4 +1,36 @@
 {
+  "nav.guides": [
+    "Guides",
+    "Padomi"
+  ],
+  "guides.title": [
+    "Guides for cleaning companies",
+    "Padomi uzkopšanas firmām"
+  ],
+  "guides.text": [
+    "Checklists, a report example and simple ways to check the work. You are free to copy them.",
+    "Kontrolsaraksti, atskaites paraugs un vienkārši veidi, kā pārbaudīt darbu. Tos var brīvi kopēt."
+  ],
+  "guides.meta.title": [
+    "Guides for cleaning companies, CleanProof",
+    "Padomi uzkopšanas firmām, CleanProof"
+  ],
+  "guides.meta.description": [
+    "Free cleaning checklists, a monthly report example, a simple way to check quality and advice on QR codes for small cleaning companies.",
+    "Bezmaksas uzkopšanas kontrolsaraksti, mēneša atskaites paraugs, vienkārša kvalitātes kontrole un padomi par QR kodiem mazām uzkopšanas firmām."
+  ],
+  "guides.more": [
+    "More guides",
+    "Vēl padomi"
+  ],
+  "guides.print": [
+    "Print the lists",
+    "Izdrukāt sarakstus"
+  ],
+  "share.alt": [
+    "Every Cleaning Job. Proven. A CleanProof cleaning report beside a cleaner's phone.",
+    "Katra uzkopšana. Pierādīta. CleanProof uzkopšanas atskaite un uzkopēja telefons."
+  ],
   "contact.text": [
     "Write to us by email with your company name and roughly how many buildings you clean. We will reply to arrange a time.",
     "Rakstiet mums e-pastu un norādiet uzņēmuma nosaukumu un aptuveno uzkopjamo ēku skaitu. Mēs atbildēsim, lai vienotos par laiku."
@@ -34,9 +66,29 @@
     "Our legal basis is our legitimate interest in running a working, secure site (GDPR Article 6(1)(f)).",
     "Juridiskais pamats ir mūsu leģitīmās intereses uzturēt darbojošos un drošu vietni (VDAR 6. panta 1. punkta f) apakšpunkts)."
   ],
-  "privacy.visit.none": [
-    "We do not count visits or use analytics.",
-    "Mēs neskaitām apmeklējumus un neizmantojam analītikas rīkus."
+  "privacy.count.title": [
+    "Counting visits",
+    "Apmeklējumu skaitīšana"
+  ],
+  "privacy.count.text": [
+    "We count how many times each page, the demo, the email button and the print button are opened in a day, and what kind of source visitors come from, such as Google or Facebook. We keep only these daily totals, in a Cloudflare database in the EU.",
+    "Mēs skaitām, cik reižu dienā tiek atvērta katra lapa un demo versija un nospiesta e-pasta vai drukāšanas poga, un no kāda veida avota nāk apmeklētāji, piemēram, no Google vai Facebook. Glabājam tikai šīs dienas kopsummas Cloudflare datubāzē ES."
+  ],
+  "privacy.count.not": [
+    "Counting uses no cookies. The totals hold no IP addresses and nothing else that could identify you. If your browser asks sites not to track you, your visit is not counted.",
+    "Skaitīšanai netiek izmantotas sīkdatnes. Kopsummās nav IP adrešu un nekā cita, pēc kā Jūs varētu atpazīt. Ja pārlūkprogramma lūdz vietnes Jūs neizsekot, apmeklējums netiek skaitīts."
+  ],
+  "privacy.count.basis": [
+    "Our legal basis is our legitimate interest in knowing which pages are useful (GDPR Article 6(1)(f)).",
+    "Juridiskais pamats ir mūsu leģitīmās intereses zināt, kuras lapas ir noderīgas (VDAR 6. panta 1. punkta f) apakšpunkts)."
+  ],
+  "a.cookies": [
+    "No. We only count visits as daily totals, without cookies and without anything that could identify you. Your demo entries are remembered only in your browser.",
+    "Nē. Mēs tikai saskaitām apmeklējumus pa dienām, bez sīkdatnēm un bez datiem, pēc kuriem Jūs varētu atpazīt. Jūsu demo ieraksti tiek saglabāti tikai Jūsu pārlūkprogrammā."
+  ],
+  "privacy.browser.text": [
+    "This site uses no cookies. If you use the demo, your entries, notes, photos and settings are kept in your browser’s local storage.",
+    "Šī vietne neizmanto sīkdatnes. Ja izmantojat demo versiju, Jūsu ieraksti, piezīmes, fotogrāfijas un iestatījumi tiek glabāti pārlūkprogrammas lokālajā krātuvē (localStorage)."
   ],
   "privacy.browser.stays": [
     "This data is not sent to us. It stays until you or your browser clears this site’s data.",

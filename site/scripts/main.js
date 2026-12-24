@@ -1,6 +1,7 @@
 // Language switcher and mobile menu. Nothing here sends data anywhere.
 (() => {
-  const languages = { en: EN, lv: LV };
+  // The launch version has no translations.js: each language has its own pages there.
+  const languages = typeof EN === 'object' ? { en: EN, lv: LV } : {};
   const root = document.documentElement;
   const find = (selector) => document.querySelectorAll(selector);
 
@@ -39,7 +40,7 @@
   const chosen = [asked, load('cleanproof-lang')].find((language) => Object.hasOwn(languages, language ?? ''));
   if (chosen && chosen !== 'en') show(chosen);
 
-  for (const button of find('[data-lang]')) {
+  for (const button of find('button[data-lang]')) {
     button.addEventListener('click', () => {
       const language = button.dataset.lang;
       show(language);
@@ -48,9 +49,16 @@
       if (asked) history.replaceState(null, '', location.pathname + location.hash);
     });
   }
+  // In the launch version, the languages are links to the same page in the other language.
+  for (const link of find('a[data-lang]')) {
+    if (asked === link.lang && asked !== root.lang) location.replace(link.href + location.hash);
+    link.addEventListener('click', () => { if (load(demoKey)) tellDemo(link.lang); });
+  }
   for (const link of find('a[href^="demo/"], a[href^="/demo/"]')) {
     link.addEventListener('click', () => { if (!load(demoKey)) tellDemo(root.lang); });
   }
+
+  for (const button of find('[data-print]')) button.addEventListener('click', () => print());
 
   const menu = document.querySelector('.menu');
   const nav = document.getElementById('nav');
