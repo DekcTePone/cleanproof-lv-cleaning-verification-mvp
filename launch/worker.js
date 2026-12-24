@@ -11,6 +11,7 @@ const SOURCES = [
   ['facebook', /facebook|^fb\.|instagram|messenger/],
   ['linkedin', /linkedin|lnkd/],
   ['reddit', /reddit/],
+  ['youtube', /youtube|^youtu\.be$/],
   ['github', /github/],
 ];
 
